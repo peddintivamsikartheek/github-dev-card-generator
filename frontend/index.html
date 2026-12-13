@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>DevCard — Your GitHub, reimagined</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <nav class="nav"><a class="brand" href="#"><span class="brand-mark">⌘</span> devcard</a><span class="nav-note">A snapshot of your developer story</span></nav>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> GITHUB PROFILE GENERATOR</div>
+      <h1>Your code tells<br><span>your story.</span></h1>
+      <p class="intro">Turn your GitHub profile into a beautiful developer card. Drop your username, let AI find your vibe, and share what you build.</p>
+      <form id="generate-form" class="search">
+        <span class="github-icon">⌥</span>
+        <span class="prefix">github.com/</span>
+        <input id="username" name="username" placeholder="your-username" autocomplete="off" maxlength="39" required pattern="[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?">
+        <button id="generate-button" type="submit">Generate card <span>↗</span></button>
+      </form>
+      <p class="hint">Public GitHub profiles only · Usually takes a few seconds</p>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+    <section id="result" class="result hidden">
+      <div class="result-head"><div><div class="eyebrow">YOUR DEVELOPER CARD</div><h2 id="result-title">It's ready.</h2></div><a id="open-card" class="open-link" target="_blank" rel="noopener">Open full card ↗</a></div>
+      <div class="preview-wrap"><iframe id="card-preview" title="Generated developer card preview"></iframe></div>
+      <div class="result-actions"><button id="copy-link" class="secondary" type="button">Copy card link</button><a id="github-link" class="secondary" target="_blank" rel="noopener">View GitHub profile</a></div>
+    </section>
+    <footer><span>Built for the people who build things.</span><span>Powered by GitHub + Gemini</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

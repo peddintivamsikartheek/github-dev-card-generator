@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+static/cards/*
+!static/cards/.gitkeep
+.DS_Store

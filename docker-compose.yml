@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
+      CARDS_DIR: /app/static/cards
+    ports:
+      - "8080:8080"
+    volumes:
+      - cards:/app/static/cards
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  cards:
